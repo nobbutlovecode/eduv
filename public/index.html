@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087e64">
+  <meta name="description" content="Tìm gia sư theo môn học, khu vực và hình thức học. Xem hồ sơ đã duyệt và trao đổi trực tiếp trên EduV.">
+  <title>EduV · Tìm gia sư phù hợp</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/fonts.css">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/leaflet.js" defer></script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="EduV – Trang chủ">
+        <span class="brand-icon" data-icon="brand"></span><span>Edu<span class="brand-accent">V</span><small>KẾT NỐI GIA SƯ</small></span>
+      </a>
+      <nav class="navigation" aria-label="Điều hướng chính">
+        <a href="#explore" class="nav-current" data-icon-before="compass" aria-current="page">Tìm gia sư</a>
+        <button type="button" data-action="saved" data-icon-before="heart">Đã lưu</button>
+        <button type="button" data-action="inbox" data-icon-before="messages">Tin nhắn</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="button button-quiet tutor-nav" type="button" data-action="work" data-icon-before="cap" id="work-link">Trở thành gia sư</button>
+        <button class="button button-primary account-button" type="button" data-action="account" id="account-link" data-icon-before="user">Đăng nhập</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="/assets/lesson.png" alt="" fetchpriority="high">
+      <div class="hero-content">
+        <button class="hero-kicker" type="button" data-action="area" aria-labelledby="hero-area area-action"><span data-icon="pin"></span><span class="sr-only" id="area-action">Đổi khu vực tìm gia sư</span><span id="hero-area">TP. Hồ Chí Minh</span><span data-icon="chevron-down"></span></button>
+        <h1 id="hero-title">Tìm gia sư giỏi,<br><span>học theo cách của bạn</span></h1>
+        <p>Khám phá gia sư theo môn học và khu vực. Xem hồ sơ, chọn người phù hợp và nhắn tin trao đổi ngay.</p>
+        <form class="search" id="search-form" role="search">
+          <label for="search-input"><span data-icon="search"></span><span class="sr-only">Tìm theo tên gia sư hoặc môn học</span></label>
+          <input id="search-input" name="q" type="search" placeholder="Tìm theo môn học, tên gia sư…" autocomplete="off">
+          <button class="button button-primary" type="submit">Tìm gia sư</button>
+        </form>
+      </div>
+      <div class="hero-proof"><span class="proof-icon" data-icon="shield"></span><strong>Hồ sơ đã duyệt</strong></div>
+    </section>
+
+    <section class="subject-section" aria-labelledby="subject-title">
+      <div class="subject-heading"><h2 id="subject-title">Môn học phổ biến</h2><button class="text-button subject-more" type="button" data-action="all-subjects">Tất cả môn học <span data-icon="chevron-right"></span></button></div>
+      <div class="subjects" id="subject-buttons"></div>
+    </section>
+
+    <section class="explore" id="explore" aria-labelledby="explore-title">
+      <section class="account-overview" id="account-overview" aria-labelledby="account-overview-title" hidden>
+        <h2 id="account-overview-title">Tài khoản toàn hệ thống</h2>
+        <dl>
+          <div><dt>Tổng tài khoản</dt><dd data-count="total"></dd></div>
+          <div><dt>Gia sư</dt><dd data-count="tutor"></dd></div>
+          <div><dt>Người dùng</dt><dd data-count="user"></dd></div>
+          <div><dt>Quản trị viên</dt><dd data-count="admin"></dd></div>
+        </dl>
+      </section>
+      <div class="explore-heading">
+        <div><h2 id="explore-title" tabindex="-1">Khám phá gia sư</h2><p id="result-count" aria-live="polite">Đang tải gia sư…</p></div>
+        <label class="sort"><span>Sắp xếp</span><select id="sort" aria-label="Sắp xếp gia sư"><option value="recommended">Đề xuất</option><option value="price-low">Học phí thấp trước</option><option value="price-high">Học phí cao trước</option><option value="rating">Đánh giá cao</option><option value="students">Nhiều học viên</option></select><i data-icon="chevron-down"></i></label>
+      </div>
+      <div class="explore-layout">
+        <div class="catalog">
+          <div class="filters" id="filters" role="group" aria-label="Lọc gia sư">
+            <button type="button" class="filter filter-area" data-action="area"><span data-icon="pin"></span><span id="area-label">TP. Hồ Chí Minh</span><span data-icon="chevron-down"></span></button>
+            <div class="mode-filters" role="group" aria-label="Hình thức dạy">
+              <button type="button" class="filter selected" data-mode="all" aria-pressed="true">Tất cả</button>
+              <button type="button" class="filter" data-mode="online" aria-pressed="false"><span data-icon="video"></span>Online</button>
+              <button type="button" class="filter" data-mode="offline" aria-pressed="false"><span data-icon="person-pin"></span>Offline</button>
+            </div>
+            <a href="#map-panel" class="filter map-jump"><span data-icon="map"></span>Bản đồ</a>
+          </div>
+          <div id="active-filters" class="active-filters" hidden></div>
+          <div class="tutor-grid" id="tutor-cards" aria-busy="true"></div>
+        </div>
+        <aside class="map-card" id="map-panel" aria-label="Bản đồ gia sư">
+          <div class="map-header">
+            <div class="map-heading"><span class="map-heading-icon" data-icon="map"></span><span><h3 id="map-title">Gia sư quanh bạn</h3><small>Khám phá theo vị trí</small></span></div>
+            <button class="icon-button locate" type="button" data-action="gps" aria-label="Dùng vị trí của tôi" title="Dùng vị trí của tôi" data-icon="locate"></button>
+          </div>
+          <div class="map-wrap"><div id="map" class="map" role="region" aria-label="Vị trí các gia sư"></div><span class="map-counter" id="map-counter"><span></span> Đang tải</span></div>
+          <div class="map-footer"><span data-icon="pin"></span><span id="map-area">TP. Hồ Chí Minh</span><button type="button" class="text-button" data-action="area">Đổi khu vực</button></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><a href="/" class="brand footer-brand"><span class="brand-icon" data-icon="brand"></span>EduV</a><p>Kết nối gia sư và người học.</p><button class="text-button" type="button" data-action="work">Dành cho gia sư</button></div></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
